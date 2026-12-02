@@ -1,0 +1,56 @@
+# Estação Meteorológica Portátil (ESP32)
+
+Sistema portátil de monitoramento meteorológico em tempo real baseado no microcontrolador **ESP32**. O projeto foi concebido para realizar a aquisição, o processamento e a exibição local de variáveis climáticas, operando de forma autônoma por meio de bateria recarregável e acondicionamento em estrutura modular impressa em 3D.
+
+---
+
+## Variáveis Monitoradas e Funcionalidades
+
+* **Temperatura (°C):** Aferida pelo sensor BMP180, priorizado em razão de sua maior exatidão metrológica.
+* **Umidade Relativa do Ar (%):** Aferida pelo sensor DHT11.
+* **Pressão Atmosférica (hPa):** Aferida pelo sensor BMP180.
+* **Velocidade do Vento:** Mensurada por anemômetro de conchas acoplado a um sistema de detecção magnética por rotação.
+* **Direção do Vento:** Determinada por anemoscópio integrado a um encoder rotativo por meio de transmissão por polias e correia.
+* **Detecção de Precipitação:** Realizada por sensor resistivo posicionado no topo da estrutura com inclinação projetada para o escoamento de água.
+* **Interface de Exibição Local:** Display LCD 20x4 que alterna ciclicamente entre três telas de visualização (indicador de precipitação, parâmetros de vento e dados de temperatura, umidade e pressão).
+
+---
+
+## Arquitetura de Hardware e Componentes
+
+| Categoria | Componente | Função no Sistema |
+| :--- | :--- | :--- |
+| **Microcontrolador** | ESP32 Dev Kit V1 | Aquisição, conversão e processamento dos sinais dos sensores |
+| **Display** | LCD 20x4 (2004) | Exibição local das medições em campo |
+| **Temperatura e Pressão** | BMP180 | Leitura de pressão atmosférica e temperatura ambiente |
+| **Umidade** | DHT11 | Leitura da umidade relativa do ar |
+| **Velocidade do Vento** | Reed Switch (KY-025) e Ímã | Contagem de pulsos magnéticos por revolução do rotor |
+| **Direção do Vento** | Encoder Rotativo (KY-040) | Leitura angular do anemoscópio (relação de transmissão de 1,5x) |
+| **Sensor de Chuva** | Módulo FC-37 | Detecção de precipitação por condutividade elétrica |
+| **Alimentação** | Bateria Li-Ion 18650 (2500 mAh), BMS TP4056 e Fonte 5V | Operação autônoma ou alimentação via rede elétrica (100–240 V) |
+
+---
+
+## Estrutura Mecânica
+
+A estrutura física foi modelada em software CAD (**Fusion 360**) e fabricada por manufatura aditiva em filamento **PETG**, material selecionado por sua resistência mecânica, estabilidade térmica e resistência à umidade. O conjunto apresenta arquitetura vertical modular com passagem interna dos condutores pelo eixo central oco:
+
+1. **Compact Box (Unidade Base):** Acomoda o microcontrolador ESP32, a célula de bateria, o módulo de gerenciamento de carga, os barramentos de distribuição elétrica (conectores Wago), o interruptor geral e o display LCD. Dispõe de painel lateral em acrílico transparente para inspeção visual dos indicadores luminosos (LEDs) de operação dos circuitos.
+2. **Abrigo Meteorológico Chanfrado:** Compartimento ventilado projetado para proteger os sensores BMP180 e DHT11 contra incidência direta de chuva e partículas sólidas, mantendo a livre circulação de ar.
+3. **Módulo do Anemômetro:** Conjunto rotativo composto por conchas aerodinâmicas com ímã permanente fixado na base, permitindo o cálculo da velocidade tangencial do vento a partir do período entre pulsos.
+4. **Módulo de Direção do Vento:** Compartimento fechado que abriga o sistema de polias, correia sincronizadora com trilho tensor ajustável e encoder rotativo acoplado ao indicador direcional.
+5. **Suporte Superior Inclinado:** Base de fixação do sensor de chuva construída com ângulo de inclinação para evitar o acúmulo residual de água e prevenir leituras falso-positivas após o término da precipitação.
+
+---
+
+## Firmware e Operação
+
+* **Ambiente de Desenvolvimento:** Firmware implementado em linguagem C++ no **Visual Studio Code** com a extensão **PlatformIO**, utilizando a biblioteca `ESP32Encoder` para decodificação dos sinais em quadratura.
+* **Procedimento de Calibração:** Por utilizar um encoder incremental (medição de deslocamento angular relativo nos sentidos horário e anti-horário), a inicialização ou reinicialização do sistema requer o alinhamento manual do indicador direcional ao **Norte** geográfico, com o auxílio de uma bússola, para estabelecimento da referência inicial.
+
+---
+
+## Autores
+
+* **Marcus Vinícius Campos Oliveira**
+* **Daniel Martins Baeça de Jesus**
